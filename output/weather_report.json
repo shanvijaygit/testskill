@@ -1,0 +1,20 @@
+{
+  "source": "MockWeatherAPI",
+  "weather": [
+    {
+      "city": "San Francisco",
+      "temperature_c": 18,
+      "condition": "Foggy"
+    },
+    {
+      "city": "Tokyo",
+      "temperature_c": 22,
+      "condition": "Cloudy"
+    },
+    {
+      "city": "Reykjavik",
+      "temperature_c": 7,
+      "condition": "Windy"
+    }
+  ]
+}
