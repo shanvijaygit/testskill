@@ -1,45 +1,39 @@
-# Mock Weather API Demo
+# Farm Field Monitor
 
-A small, runnable Python example that reads city names from a sample JSON file, calls a local mock weather API, and writes the results as JSON. It uses only Python's standard library; no API key or `.env` file is needed.
+A Python agriculture demo that reads field measurements, calls a **mock weather API**, and writes a field-monitoring report. Its weather data and thresholds are illustrative, not real forecasts or irrigation advice.
 
 ## Setup
 
-1. Clone this public repository and change into its directory:
-   ```bash
-   git clone https://github.com/shanvijaygit/mock-weather-api-demo.git
-   cd mock-weather-api-demo
-   ```
-2. (Optional) Create and activate a virtual environment:
-   ```bash
-   python -m venv .venv
-   source .venv/bin/activate  # Windows: .venv\\Scripts\\activate
-   ```
-3. Install the listed requirements:
-   ```bash
-   python -m pip install -r requirements.txt
-   ```
+Requires Python 3.8 or newer.
+
+```bash
+git clone https://github.com/shanvijaygit/testskill.git
+cd testskill
+python -m venv .venv
+source .venv/bin/activate  # Windows: .venv\Scripts\activate
+python -m pip install -r requirements.txt
+```
+
+The project uses only the Python standard library. No API key, network call, or `.env` file is needed.
 
 ## Run
 
-Run the sample input through the mock API:
-
 ```bash
-python weather_demo.py
+python farm_monitor.py
 ```
 
-The script reads `sample_input.json` and writes `output/weather_report.json`, creating the output directory if needed. To use different paths:
+The script reads `sample_input.json`, looks up each field's location through `MockWeatherAPI.get_forecast`, and writes `output/field_report.json`. The committed report is an example of the result. To use different files:
 
 ```bash
-python weather_demo.py --input path/to/input.json --output path/to/report.json
+python farm_monitor.py --input path/to/fields.json --output path/to/report.json
 ```
 
-Input files must contain a `cities` array of supported city names. The mock API supports San Francisco, Tokyo, and Reykjavik. Unsupported city names produce a clear error.
+Input must have a non-empty `fields` array. Each field needs a non-empty `name`, a `location` supported by the mock (`North Farm` or `South Farm`), and a numeric `soil_moisture_percent` from 0 to 100. The report includes the input measurements, mock rain forecast, and a simple monitoring flag: below 30% moisture is `low`, above 70% is `high`, and otherwise `normal`. Consult local agronomic guidance and real measurements before making field decisions.
 
-## Project files
+## Check
 
-- `weather_demo.py` — runnable script and local mock API implementation.
-- `sample_input.json` — example city list.
-- `output/weather_report.json` — example output; regenerated when the script runs.
-- `requirements.txt` — dependency list (standard library only).
+```bash
+python -m unittest discover -s tests
+```
 
-No API keys or secrets are used or committed.
+The tests exercise the input-to-mock-API-to-output flow and error handling. The sample input and generated sample output are committed.

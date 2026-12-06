@@ -1,0 +1,23 @@
+{
+  "forecast_source": "MockWeatherAPI (fictional data)",
+  "fields": [
+    {
+      "name": "North vegetable plot",
+      "location": "North Farm",
+      "soil_moisture_percent": 24,
+      "forecast": {
+        "rainfall_mm_next_24h": 2
+      },
+      "moisture_flag": "low"
+    },
+    {
+      "name": "South grain field",
+      "location": "South Farm",
+      "soil_moisture_percent": 54,
+      "forecast": {
+        "rainfall_mm_next_24h": 12
+      },
+      "moisture_flag": "normal"
+    }
+  ]
+}

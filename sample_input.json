@@ -1,7 +1,14 @@
 {
-  "cities": [
-    "San Francisco",
-    "Tokyo",
-    "Reykjavik"
+  "fields": [
+    {
+      "name": "North vegetable plot",
+      "location": "North Farm",
+      "soil_moisture_percent": 24
+    },
+    {
+      "name": "South grain field",
+      "location": "South Farm",
+      "soil_moisture_percent": 54
+    }
   ]
 }
